@@ -32,6 +32,8 @@ QtCreator is very useful for certain tasks! When working on Qt projects, there a
 - recommended that Qt frame work is also installed
 - CMake is required for configuring software projects using CMake
 
+For development, use Node.js 22.12 or later in the Node.js 22 release line to install the project's dependencies.
+
 ## Extension Settings
 
 -'launchqtcreator.qtCreatorPath': configure path to use for launching QtCreator
