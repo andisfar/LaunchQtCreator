@@ -7,6 +7,14 @@ on:
     branches: [ main ]
 
 jobs:
+  powershell-release-script:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test release script
+        shell: pwsh
+        run: .\tests\update-vsix.Tests.ps1
+
   build-and-test:
     runs-on: ubuntu-latest
     strategy:

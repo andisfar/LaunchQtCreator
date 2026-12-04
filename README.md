@@ -35,6 +35,8 @@ QtCreator is very useful for certain tasks! When working on Qt projects, there a
 For development, use Node.js 22.12 or later in the Node.js 22 release line to install the project's dependencies.
 Run `npm ci` and `npm test` to compile and run the extension-host tests. Set `VSCODE_VERSION` to select a VS Code version; on headless Linux, run `xvfb-run -a npm test`.
 
+To package and publish from PowerShell, run `npm run compile` followed by `.\update-vsix.ps1`. The script publishes to the VS Code Marketplace and archives previous VSIX files. Provide the publishing token through `VSCE_PAT` or the `.extensions` file in the parent directory. Run `.\tests\update-vsix.Tests.ps1` to test the script without publishing.
+
 ## Extension Settings
 
 -'launchqtcreator.qtCreatorPath': configure path to use for launching QtCreator
