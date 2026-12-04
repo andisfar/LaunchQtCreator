@@ -1,6 +1,7 @@
 import * as path from 'path';
-import * as Mocha from 'mocha';
 import * as glob from 'glob';
+
+const Mocha: typeof import('mocha') = require('mocha-legacy');
 
 export function run(): Promise<void> {
 	// Create the mocha test
@@ -14,6 +15,9 @@ export function run(): Promise<void> {
 		glob('**/**.test.js', { cwd: testsRoot }, (err, files) => {
 			if (err) {
 				return e(err);
+			}
+			if (files.length === 0) {
+				return e(new Error('No extension tests were discovered.'));
 			}
 			console.log('discovered test files:', files);
 

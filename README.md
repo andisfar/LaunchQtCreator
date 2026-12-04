@@ -33,6 +33,7 @@ QtCreator is very useful for certain tasks! When working on Qt projects, there a
 - CMake is required for configuring software projects using CMake
 
 For development, use Node.js 22.12 or later in the Node.js 22 release line to install the project's dependencies.
+Run `npm ci` and `npm test` to compile and run the extension-host tests. Set `VSCODE_VERSION` to select a VS Code version; on headless Linux, run `xvfb-run -a npm test`.
 
 ## Extension Settings
 
@@ -42,6 +43,76 @@ For development, use Node.js 22.12 or later in the Node.js 22 release line to in
 ## Known Issues
 
 ## Release Notes
+
+## 0.2.5 - 2026-12
+
+### Dependencies
+
+The following lockfile changes include [PR #43](https://github.com/andisfar/LaunchQtCreator/pull/43) and subsequent release security updates, compared with the previous `develop` commit. Nested paths identify separate copies of a package.
+
+| Dependency (lockfile path under `node_modules`) | Previous version | Updated version |
+|---|---|---|
+| `@azure/identity` | 4.13.1 | 4.14.1 |
+| `@azure/msal-browser` | 5.9.0 | 5.31.0 |
+| `@azure/msal-common` | 16.5.2 | 16.18.0 |
+| `@azure/msal-node` | 5.1.5 | 7.2.4 |
+| `@humanfs/core` | 0.19.1 | 0.19.2 |
+| `@humanfs/node` | 0.16.7 | 0.16.8 |
+| `@textlint/ast-node-types` | 15.6.0 | 15.8.0 |
+| `@textlint/linter-formatter` | 15.6.0 | 15.8.0 |
+| `@textlint/module-interop` | 15.6.0 | 15.8.0 |
+| `@textlint/resolver` | 15.6.0 | 15.8.0 |
+| `@textlint/types` | 15.6.0 | 15.8.0 |
+| `@vscode/vsce` | 3.9.1 | 3.9.2 |
+| `@vscode/vsce/node_modules/brace-expansion` | 5.0.5 | 5.1.2 |
+| `@vscode/vsce/node_modules/glob` | 11.1.0 | 13.0.7 |
+| `brace-expansion` | 1.1.14 | 1.1.22 |
+| `bundle-name` | 4.1.0 | 4.1.1 |
+| `cross-spawn` | 7.0.6 | 7.1.2 |
+| `default-browser` | 5.4.0 | 5.5.1 |
+| `fast-uri` | 3.1.1 | 3.1.9 |
+| `fastq` | 1.20.1 | 1.20.3 |
+| `flatted` | 3.4.2 | 3.6.0 |
+| `form-data` | 4.0.5 | 4.0.6 |
+| `fs-extra` | 11.3.4 | 11.4.1 |
+| `globby/node_modules/ignore` | 7.0.5 | 7.0.17 |
+| `hasown` | 2.0.2 | 2.0.4 |
+| `is-wsl` | 3.1.0 | 3.1.1 |
+| `js-yaml` | 4.1.1 | 4.3.2 |
+| `linkify-it` | 5.0.0 | 5.0.2 |
+| `markdown-it` | 14.1.1 | 14.3.3 |
+| `mdurl` | 2.0.0 | 2.1.0 |
+| `mocha` | 11.7.5 | 11.8.0 |
+| `mocha/node_modules/brace-expansion` | 2.1.0 | 2.1.8 |
+| `object-inspect` | 1.13.4 | 1.14.0 |
+| `open` | 10.2.0 | 11.0.4 |
+| `p-map` | 7.0.4 | 7.1.1 |
+| `path-scurry` | 1.11.1 | 2.0.2 |
+| `path-scurry/node_modules/lru-cache` | 10.4.3 | 11.5.4 |
+| `qs` | 6.14.2 | 6.17.1 |
+| `rc-config-loader` | 4.1.4 | 4.2.0 |
+| `rimraf` | 2.7.1 | 3.0.2 |
+| `side-channel` | 1.1.0 | 1.1.1 |
+| `side-channel-list` | 1.0.0 | 1.0.1 |
+| `spdx-license-ids` | 3.0.23 | 3.0.24 |
+| `strip-ansi` | 6.0.1 | 7.2.0 |
+| `table` | 6.9.0 | 6.10.2 |
+| `tmp` | 0.2.5 | 0.2.7 |
+| `tslint/node_modules/js-yaml` | 3.14.2 | 3.15.2 |
+| `undici` | 7.25.0 | 7.30.5 |
+| `vscode-test` | 1.4.1 | 1.6.1 |
+| `vscode-test/node_modules/agent-base` | 4.3.0 | 6.0.2 |
+| `vscode-test/node_modules/http-proxy-agent` | 2.1.0 | 4.0.1 |
+| `vscode-test/node_modules/https-proxy-agent` | 2.2.4 | 5.0.1 |
+| `wsl-utils` | 0.1.0 | 1.0.1 |
+| `yargs` | 17.7.2 | 17.7.3 |
+| `yauzl` | 3.3.0 | 3.4.0 |
+
+- The declared `vscode-test` range remains `^1.4.1`; its resolved version changed to 1.6.1.
+- The regenerated lockfile also added 62 package paths and removed 20. The incompatible `whatwg-encoding` override was removed, restoring `whatwg-encoding` 3.1.1 for the packaging tool. Its root project version was corrected from 0.2.3 to 0.2.5.
+- Added `mocha-legacy` (Mocha 10.8.2) as a test-only dependency for compatibility with the VS Code 1.65 extension host.
+- Fixed the Creator and Designer command icons to reference the bundled Qt SVG.
+- CI now uses Node.js 22 and runs extension tests against VS Code 1.65 and stable, including against the built VSIX; development dependencies require Node.js 22.12 or later in the Node.js 22 release line.
 
 ## 0.2.4 - 2026-04
 

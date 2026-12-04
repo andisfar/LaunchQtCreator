@@ -9,6 +9,9 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        vscode-version: ['1.65.0', 'stable']
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js 22
@@ -19,7 +22,15 @@ jobs:
         run: npm ci
       - name: Compile
         run: npm run compile
-      - name: Run tests (VS Code 1.65.0)
+      - name: Run extension tests
         env:
-          VSCODE_VERSION: '1.65.0'
-        run: npm test
+          VSCODE_VERSION: ${{ matrix.vscode-version }}
+        run: xvfb-run -a npm test
+      - name: Build VSIX
+        run: node node_modules/@vscode/vsce/vsce package --out "$RUNNER_TEMP/launchqtcreator.vsix"
+      - name: Test packaged extension
+        env:
+          VSCODE_VERSION: ${{ matrix.vscode-version }}
+        run: |
+          unzip -q "$RUNNER_TEMP/launchqtcreator.vsix" -d "$RUNNER_TEMP/launchqtcreator-vsix"
+          VSCODE_EXTENSION_PATH="$RUNNER_TEMP/launchqtcreator-vsix/extension" xvfb-run -a npm test

@@ -3,7 +3,7 @@
   "displayName": "Launch Qt Creator",
   "description": "Launch Qt Creator",
   "icon": "resources/qt.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "license": "MIT",
   "publisher": "OralShaneCurtis-6510",
   "author": {
@@ -86,16 +86,16 @@
         "command": "launchqtcreator.openinqtcreator",
         "title": "Open in Qt Creator",
         "icon": {
-          "light": "resources/qt.ico",
-          "dark": "resources/qt.ico"
+          "light": "resources/qt.svg",
+          "dark": "resources/qt.svg"
         }
       },
       {
         "command": "launchqtcreator.openinqtdesigner",
         "title": "Open in Qt Designer",
         "icon": {
-          "light": "resources/qt.ico",
-          "dark": "resources/qt.ico"
+          "light": "resources/qt.svg",
+          "dark": "resources/qt.svg"
         }
       }
     ],
@@ -132,6 +132,7 @@
     "@types/vscode": "1.65.0",
     "glob": "^7.2.0",
     "mocha": "^11.7.5",
+    "mocha-legacy": "npm:mocha@^10.8.2",
     "tslint": "^5.8.0",
     "typescript": "^5.9.3",
     "vscode-test": "^1.4.1"
@@ -141,8 +142,5 @@
     "ansi-regex": "^5.0.1",
     "es6": "0.0.7",
     "eslint": "^9.39.1"
-  },
-  "overrides": {
-    "whatwg-encoding": "npm:@exodus/bytes"
   }
 }
