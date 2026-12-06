@@ -7,19 +7,38 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  powershell-release-script:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Use Node.js 18
+      - name: Test release script
+        shell: pwsh
+        run: .\tests\update-vsix.Tests.ps1
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        vscode-version: ['1.65.0', 'stable']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
       - name: Install dependencies
         run: npm ci
       - name: Compile
         run: npm run compile
-      - name: Run tests (VS Code 1.65.0)
+      - name: Run extension tests
         env:
-          VSCODE_VERSION: '1.65.0'
-        run: npm test
+          VSCODE_VERSION: ${{ matrix.vscode-version }}
+        run: xvfb-run -a npm test
+      - name: Build VSIX
+        run: node node_modules/@vscode/vsce/vsce package --out "$RUNNER_TEMP/launchqtcreator.vsix"
+      - name: Test packaged extension
+        env:
+          VSCODE_VERSION: ${{ matrix.vscode-version }}
+        run: |
+          unzip -q "$RUNNER_TEMP/launchqtcreator.vsix" -d "$RUNNER_TEMP/launchqtcreator-vsix"
+          VSCODE_EXTENSION_PATH="$RUNNER_TEMP/launchqtcreator-vsix/extension" xvfb-run -a npm test
